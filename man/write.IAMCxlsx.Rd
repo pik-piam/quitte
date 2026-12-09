@@ -18,8 +18,9 @@ write.IAMCxlsx(x, path, append = FALSE)
 Write a \code{.xlsx} file in line with IAMC standard.
 }
 \examples{
+\dontshow{if (requireNamespace("writexl", quietly = TRUE)) withAutoprint(\{ # examplesIf}
 write.IAMCxlsx(quitte_example_data, tempfile())
-
+\dontshow{\}) # examplesIf}
 }
 \author{
 Michaja Pehl, Oliver Richters

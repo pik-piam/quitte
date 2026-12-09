@@ -109,7 +109,6 @@ importFrom(cli,
   cli_inform,
   cli_warn
 )
-importFrom(countrycode,countrycode)
 importFrom(dplyr,
   across,
   anti_join,
@@ -135,10 +134,6 @@ importFrom(dplyr,
   slice_head,
   ungroup
 )
-importFrom(forcats,
-  as_factor,
-  fct_na_value_to_level
-)
 importFrom(ggplot2,
   aes,
   geom_col,
@@ -154,7 +149,6 @@ importFrom(lazyeval,
   lazy_eval
 )
 importFrom(lifecycle,deprecate_warn)
-importFrom(lubridate,is.POSIXct)
 importFrom(magclass,
   "getNames<-",
   "getSets<-",
@@ -176,10 +170,6 @@ importFrom(readr,
   read_delim_chunked,
   read_lines,
   write_lines
-)
-importFrom(readxl,
-  excel_sheets,
-  read_excel
 )
 importFrom(reshape2,
   dcast,
@@ -230,5 +220,4 @@ importFrom(tidyselect,
   matches
 )
 importFrom(utils,read.table)
-importFrom(writexl,write_xlsx)
 importFrom(zoo,na.approx)

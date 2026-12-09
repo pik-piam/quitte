@@ -24,6 +24,8 @@
 #' @export
 read.gdx <- function(gdxName, requestList.name, fields = "l", colNames = NULL,
                      squeeze = TRUE) {
+    rlang::check_installed("gamstransfer", reason = "to use `read.gdx()`.")
+
     # functions ----
     is.Alias <- function(d) {
         'Alias' == d[['class']]

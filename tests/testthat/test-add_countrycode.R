@@ -1,3 +1,5 @@
+skip_if_not_installed("countrycode")
+
 test_that(
   'Test add_countrycode results',
   {

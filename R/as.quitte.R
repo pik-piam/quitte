@@ -18,7 +18,6 @@
 #' @author Jan Philipp Dietrich
 #' @keywords classes
 #' @importFrom dplyr bind_rows filter relocate
-#' @importFrom forcats fct_na_value_to_level
 #' @importFrom magclass clean_magpie getNames getNames<- getSets getSets<-
 #' @importFrom reshape2 melt
 #' @importFrom rlang .data
@@ -84,19 +83,15 @@ as.quitte.data.frame <- function(x, periodClass = "integer", addNA = FALSE, na.r
 
     if (!all(mandatoryColumns %in% colnames(x))) {
         if (!("model"    %in% colnames(x)))
-            x <- cbind(x, model = fct_na_value_to_level(factor(NA),
-                                                        level = '(Missing)'))
+            x <- cbind(x, model = factor('(Missing)'))
         if (!("scenario" %in% colnames(x)))
-            x <- cbind(x, scenario = fct_na_value_to_level(factor(NA),
-                                                           level = '(Missing)'))
+            x <- cbind(x, scenario = factor('(Missing)'))
         if (!("region"   %in% colnames(x)))
             x <- cbind(x, region = as.factor("GLO"))
         if (!("variable" %in% colnames(x)))
-            x <- cbind(x, variable = fct_na_value_to_level(factor(NA),
-                                                           level = '(Missing)'))
+            x <- cbind(x, variable = factor('(Missing)'))
         if (!("unit"     %in% colnames(x)))
-            x <- cbind(x, unit = fct_na_value_to_level(factor(NA),
-                                                       level = '(Missing)'))
+            x <- cbind(x, unit = factor('(Missing)'))
         if (periodClass == "POSIXct" && !"period" %in% colnames(x))
             x <- cbind(x, period = as.POSIXct(NA))
 
@@ -193,9 +188,11 @@ as.quitte.magpie <- function(x, periodClass = "integer", addNA = FALSE, na.rm = 
     }
     colnames(x)[tolower(colnames(x)) == "year"] <- "period"
 
-    if (!is.factor(x$region))
-      x$region <- fct_na_value_to_level(as.factor(x$region),
-                                        level = '(Missing)')
+    if (!is.factor(x$region)) {
+      # turn NA into an explicit '(Missing)' level, which is always added
+      x$region <- addNA(as.factor(x$region), ifany = FALSE)
+      levels(x$region)[is.na(levels(x$region))] <- '(Missing)'
+    }
 
     if (all(x$period == 0)) {
       levels(x$period) <- NA
@@ -212,8 +209,7 @@ as.quitte.magpie <- function(x, periodClass = "integer", addNA = FALSE, na.rm = 
       x <- data.frame(
         x,
         setNames(
-          as.list(rep(fct_na_value_to_level(factor(NA), level = '(Missing)'),
-                      length(missingColumns))),
+          as.list(rep(factor('(Missing)'), length(missingColumns))),
           missingColumns)
       )
     } else {

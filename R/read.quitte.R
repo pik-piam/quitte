@@ -64,11 +64,9 @@
 #' }
 #'
 #' @importFrom dplyr bind_rows distinct first last mutate relocate select
-#' @importFrom forcats as_factor
 #' @importFrom magrittr %>%
 #' @importFrom rlang .data is_empty
 #' @importFrom readr DataFrameCallback problems read_delim_chunked read_lines
-#' @importFrom readxl read_excel excel_sheets
 #' @importFrom tibble as_tibble tibble
 #' @importFrom tidyr pivot_longer
 #' @importFrom tidyselect all_of
@@ -100,7 +98,9 @@ read.quitte <- function(file,
         default.columns  <- c("model", "scenario", "region", "variable", "unit")
 
         if (grepl("\\.xlsx?$", f)) {
-            data <- read_excel(path = f, sheet = if ('data' %in% excel_sheets(f)) 'data' else 1, guess_max = 21474836)
+            rlang::check_installed("readxl", reason = "to read Excel files with `read.quitte()`.")
+            sheet <- if ('data' %in% readxl::excel_sheets(f)) 'data' else 1
+            data <- readxl::read_excel(path = f, sheet = sheet, guess_max = 21474836)
             if (! any(grepl("^[0-9]{4}$", colnames(data)))) {
                 warning("File ", f, " contains no data, returning empty data.frame.")
                 return(as.quitte(NULL))
@@ -231,7 +231,11 @@ read.quitte <- function(file,
     if (factors) {
         quitte <- quitte %>%
             # preserve order of scenarios for order of .mif files
-            mutate(scenario = as_factor(.data$scenario)) %>%
+            mutate(scenario = if (is.factor(.data$scenario)) {
+                       .data$scenario
+                   } else {
+                       factor(.data$scenario, levels = unique(.data$scenario))
+                   }) %>%
             factor.data.frame()
     }
 

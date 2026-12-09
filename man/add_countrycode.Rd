@@ -35,6 +35,7 @@ Wrapper function for \code{\link[countrycode:countrycode]{countrycode::countryco
 execution.
 }
 \examples{
+\dontshow{if (requireNamespace("countrycode", quietly = TRUE)) withAutoprint(\{ # examplesIf}
 library(dplyr)
 data <- tibble(
     country = c('Belgium', 'Narnia', 'Russia', 'Botswana'),
@@ -43,6 +44,7 @@ data <- tibble(
 data \%>\% add_countrycode(country = country.name, m49.code = un)
 data \%>\% add_countrycode_(c('country' = 'country.name'), 'iso3c',
                           warn = FALSE, na.rm = TRUE)
+\dontshow{\}) # examplesIf}
 }
 \author{
 Michaja Pehl

@@ -19,11 +19,10 @@
 #'
 #' @author Michaja Pehl
 #'
-#' @importFrom countrycode countrycode
 #' @importFrom lazyeval lazy_dots
 #' @importFrom stats setNames
 #'
-#' @examples
+#' @examplesIf requireNamespace("countrycode", quietly = TRUE)
 #' library(dplyr)
 #' data <- tibble(
 #'     country = c('Belgium', 'Narnia', 'Russia', 'Botswana'),
@@ -54,6 +53,7 @@ add_countrycode <- function(data, ..., warn = TRUE, na.rm = FALSE) {
 #' @rdname add_countrycode
 add_countrycode_ <- function(data, origin, destination, warn = TRUE,
                              na.rm = FALSE) {
+    rlang::check_installed("countrycode", reason = "to use `add_countrycode()`.")
 
     source.type        <- setNames(origin, NULL)
     source.column      <- ifelse(is.null(names(origin)), source.type,
@@ -65,7 +65,7 @@ add_countrycode_ <- function(data, origin, destination, warn = TRUE,
 
     data <- data %>%
         mutate(
-            !!sym(destination.column) := countrycode(
+            !!sym(destination.column) := countrycode::countrycode(
                 sourcevar   = !!sym(source.column),
                 origin      = source.type,
                 destination = destination.type,
