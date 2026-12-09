@@ -29,7 +29,6 @@ Imports:
     forcats (>= 1.0.0),
     gamstransfer,
     ggplot2 (>= 4.0.0),
-    gms (>= 0.17.0),
     glue,
     lazyeval,
     lifecycle,

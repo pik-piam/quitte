@@ -35,7 +35,6 @@ export(cartesian)
 export(character.data.frame)
 export(character.data.frame_)
 export(check_quitte)
-export(chooseFilter)
 export(df.2.named.vector)
 export(df.as.list)
 export(df_populate_range)
@@ -147,7 +146,6 @@ importFrom(ggplot2,
   scale_x_continuous
 )
 importFrom(glue,glue)
-importFrom(gms,chooseFromList)
 importFrom(grDevices,hcl)
 importFrom(lazyeval,
   f_eval,
