@@ -134,6 +134,10 @@ importFrom(dplyr,
   slice_head,
   ungroup
 )
+importFrom(forcats,
+  as_factor,
+  fct_na_value_to_level
+)
 importFrom(ggplot2,
   aes,
   geom_col,

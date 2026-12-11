@@ -14,7 +14,7 @@ a data frame
 }
 \description{
 \code{removeColNa()} Removes all columns of a data frame for which all entries are
-NA, or \code{'(Missing)'}
+NA, or the default of fct_explict_na
 }
 \examples{
 df <- data.frame(
@@ -22,11 +22,10 @@ df <- data.frame(
     factor = as.factor(LETTERS[1:5]),
     value = 1:5,
     unit = NA,
-    unit2 = factor('(Missing)'),
+    unit2 = forcats::fct_na_value_to_level(factor(NA), level = '(Missing)'),
     stringsAsFactors = FALSE)
 str(df)
 str(removeColNa(df))
-
 }
 \author{
 Antoine Levesque

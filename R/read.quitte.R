@@ -64,6 +64,7 @@
 #' }
 #'
 #' @importFrom dplyr bind_rows distinct first last mutate relocate select
+#' @importFrom forcats as_factor
 #' @importFrom magrittr %>%
 #' @importFrom rlang .data is_empty
 #' @importFrom readr DataFrameCallback problems read_delim_chunked read_lines
@@ -231,11 +232,7 @@ read.quitte <- function(file,
     if (factors) {
         quitte <- quitte %>%
             # preserve order of scenarios for order of .mif files
-            mutate(scenario = if (is.factor(.data$scenario)) {
-                       .data$scenario
-                   } else {
-                       factor(.data$scenario, levels = unique(.data$scenario))
-                   }) %>%
+            mutate(scenario = as_factor(.data$scenario)) %>%
             factor.data.frame()
     }
 

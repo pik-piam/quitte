@@ -5,7 +5,7 @@ df <- data.frame(
     factor = as.factor(LETTERS[1:5]),
     value = 1:5,
     unit = NA,
-    unit2 = factor('(Missing)'),
+    unit2 = forcats::fct_na_value_to_level(factor(NA), level = '(Missing)'),
     stringsAsFactors = FALSE)
 
 df_removed <- removeColNa(df)
