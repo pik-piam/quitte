@@ -31,7 +31,6 @@
 #'     is_grouped_df last mutate select ungroup
 #' @importFrom magrittr %>%
 #' @importFrom lazyeval lazy_dots lazy_eval
-#' @importFrom lubridate is.POSIXct
 #' @importFrom rlang := !! !!! sym syms
 #' @importFrom stats na.omit setNames spline
 #' @importFrom tidyr complete crossing nesting
@@ -128,7 +127,7 @@ interpolate_missing_periods_ <- function(data, periods, value = 'value',
     if (!period %in% colnames(data))
         stop('period column \'', period, '\' not found')
 
-    if (!is.numeric(data[[period]]) && !is.POSIXct(data[[period]]))
+    if (!is.numeric(data[[period]]) && !inherits(data[[period]], "POSIXct"))
         stop('period column class must be of either \'numeric\' or \'POSIXct\'')
 
     if (!value %in% colnames(data))

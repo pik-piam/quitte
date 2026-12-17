@@ -35,7 +35,6 @@ export(cartesian)
 export(character.data.frame)
 export(character.data.frame_)
 export(check_quitte)
-export(chooseFilter)
 export(df.2.named.vector)
 export(df.as.list)
 export(df_populate_range)
@@ -110,7 +109,6 @@ importFrom(cli,
   cli_inform,
   cli_warn
 )
-importFrom(countrycode,countrycode)
 importFrom(dplyr,
   across,
   anti_join,
@@ -147,7 +145,6 @@ importFrom(ggplot2,
   scale_x_continuous
 )
 importFrom(glue,glue)
-importFrom(gms,chooseFromList)
 importFrom(grDevices,hcl)
 importFrom(lazyeval,
   f_eval,
@@ -156,7 +153,6 @@ importFrom(lazyeval,
   lazy_eval
 )
 importFrom(lifecycle,deprecate_warn)
-importFrom(lubridate,is.POSIXct)
 importFrom(magclass,
   "getNames<-",
   "getSets<-",
@@ -178,10 +174,6 @@ importFrom(readr,
   read_delim_chunked,
   read_lines,
   write_lines
-)
-importFrom(readxl,
-  excel_sheets,
-  read_excel
 )
 importFrom(reshape2,
   dcast,
@@ -232,5 +224,4 @@ importFrom(tidyselect,
   matches
 )
 importFrom(utils,read.table)
-importFrom(writexl,write_xlsx)
 importFrom(zoo,na.approx)

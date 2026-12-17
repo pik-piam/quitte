@@ -1,4 +1,4 @@
-# read.gdx() has a single (gamstransfer) backend, so the tests run directly.
+skip_if_not_installed("gamstransfer")
 
 gdx <- test_path('test_data/test.gdx')
 

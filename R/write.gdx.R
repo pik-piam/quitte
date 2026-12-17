@@ -26,6 +26,7 @@
 #'
 #' @export
 write.gdx <- function(qf, path, varmap, dimCols = c("region", "period"), verbose = FALSE) {
+    rlang::check_installed("gamstransfer", reason = "to use `write.gdx()`.")
 
     # validate varmap ----
     if (!is.character(varmap) || is.null(names(varmap))) {

@@ -1,3 +1,5 @@
+skip_if_not_installed("gamstransfer")
+
 # helpers ----
 make_quitte_for_write <- function(param_data, var_name, dim_names) {
     param_data %>%

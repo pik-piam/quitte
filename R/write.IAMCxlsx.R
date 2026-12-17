@@ -9,15 +9,15 @@
 #'
 #' @author Michaja Pehl, Oliver Richters
 #'
-#' @examples
+#' @examplesIf requireNamespace("writexl", quietly = TRUE)
 #' write.IAMCxlsx(quitte_example_data, tempfile())
 #'
 #' @importFrom dplyr bind_rows case_when rename_with setequal
 #' @importFrom magrittr %>%
 #' @importFrom stringr str_to_title
-#' @importFrom writexl write_xlsx
 #' @export
 write.IAMCxlsx <- function(x, path, append = FALSE) {
+    rlang::check_installed("writexl", reason = "to use `write.IAMCxlsx()`.")
     x <- as.quitte(x)
     if (nrow(x) == 0) warning("Writing empty data frame to ", path)
 
@@ -37,5 +37,5 @@ write.IAMCxlsx <- function(x, path, append = FALSE) {
         pivot_periods() %>%
         rename_with(str_to_title)
 
-    write_xlsx(list("data" = x), path)
+    writexl::write_xlsx(list("data" = x), path)
 }

@@ -1,3 +1,5 @@
+skip_if_not_installed("readxl")
+skip_if_not_installed("writexl")
 
 # write .xlsx files ----
 test_that(
